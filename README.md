@@ -15,6 +15,13 @@ The scenario: **checkout is failing in production.** The agent investigates a pr
 | 3 | `03_agent_loop.py` | The agent loop: repeat until `stop_reason` isn't `tool_use`, with parallel tool calls |
 | 4 | `04_human_approval.py` | Guardrails: risky tools pause for a human yes/no |
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img src="docs/flow-light.svg" width="100%" alt="A task goes to the model, which asks for a tool. Your code checks whether the tool is risky and asks a human if so, then runs it and returns the result. The loop repeats until the model answers.">
+</picture>
+
 ## Run it
 
 Every lesson runs **offline, free, with no API key**, using a scripted stand-in for the model
@@ -98,6 +105,15 @@ while True:
 - **A step limit** (`max_steps`) stops a runaway loop.
 - **Send the model's blocks back unchanged**, thinking blocks included. The live brain does this for you.
 - **Live mode** uses `claude-opus-5-5` with adaptive thinking, and opts into the API's server-side refusal fallback.
+
+## Security view
+
+How this project maps to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), including what it does **not** cover.
+
+| Risk | Control in this repo | Proof | Not covered |
+|---|---|---|---|
+| **ASI02 Tool Misuse** | Risky tools wait for a human yes; with no approver the answer is no | `test_risky_tool_is_blocked_without_approval`, `test_no_approver_means_no` | Harmful use of the read-only tools |
+| **ASI08 Cascading Failures** | A step limit stops a runaway loop | `test_max_steps_stops_a_runaway_agent` | Cost limits per run |
 
 ## Files
 
