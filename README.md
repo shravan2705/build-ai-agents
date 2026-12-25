@@ -31,9 +31,10 @@ that reads the real tool results. Add `--live` to use real Claude.
 git clone https://github.com/shravan2705/build-ai-agents
 cd build-ai-agents
 python3 03_agent_loop.py                 # offline, Python 3.9+, nothing to install
+python3 -m unittest discover -s tests    # 8 tests
 
 pip install -r requirements.txt          # for --live
-ant auth login                           # or: export ANTHROPIC_API_KEY=...
+ant auth login                           # or: export ANTHROPIC_API_KEY=...  (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
 python3 03_agent_loop.py --live
 ```
 
